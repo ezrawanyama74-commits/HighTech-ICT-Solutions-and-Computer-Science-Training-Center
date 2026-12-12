@@ -20,18 +20,14 @@ body{
 .wrap{width:min(1200px,92%);margin:auto}
 
 @keyframes pulseLogo{0%,100%{box-shadow:0 0 0 0 #22d3ee38}50%{box-shadow:0 0 0 6px #22d3ee00}}
-@keyframes footerFlow{
+@keyframes gradShift{
   0%{background-position:0% 50%}
   50%{background-position:100% 50%}
   100%{background-position:0% 50%}
 }
-@keyframes sigShimmer{
-  0%,100%{filter:drop-shadow(0 0 5px #22d3ee66)}
-  50%{filter:drop-shadow(0 0 13px #a78bfa99)}
-}
-@keyframes badgeFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-2px)}
+@keyframes softPulse{
+  0%,100%{opacity:1;transform:translateY(0)}
+  50%{opacity:.9;transform:translateY(-2px)}
 }
 
 header{
@@ -69,7 +65,7 @@ header{
 .about-card h1 span{color:var(--cyan)}
 .about-card p{margin:0;color:var(--muted);font-size:.96rem;max-width:78ch}
 
-/* 2. Services: 2 columns on phone, responsive columns on laptop based on width */
+/* 2. Services: 2 tabs across on phone, responsive columns on laptop based on size */
 .services-sec{padding:28px 0 40px}
 .services-sec h2{font-size:clamp(1.3rem,2.6vw,1.7rem);margin:0 0 14px;color:#fff}
 .services-grid{
@@ -101,33 +97,40 @@ header{
 .wa-box h2{margin:0 0 6px;font-size:1.35rem;color:#fff}
 .wa-box p{margin:0 auto 14px;font-size:.9rem;color:#c3d7f2;max-width:48ch}
 
-/* 4. Colored animated signature footer */
+/* 4. Bottom footer signature matching the green-to-pink style */
 footer{
-  background:linear-gradient(120deg,#081d3d,#20184d,#093252,#18264d);
-  background-size:260% 260%;
-  animation:footerFlow 9s ease infinite;
-  border-top:2px solid #22d3ee77;
-  padding:22px 0;color:#e6f0ff;
+  background:#050b17;
+  border-top:1px solid #162847;
+  padding:30px 0 34px;
+  text-align:center;
 }
-.sig-wrap{
-  background:#060e1fd9;border:1px solid #38bdf866;border-radius:14px;
-  padding:16px 18px;display:flex;flex-direction:column;gap:8px;
+.sig-stack{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:softPulse 4s ease-in-out infinite;
 }
-.sig-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.sig-tag{
-  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;
-  background:linear-gradient(90deg,#06b6d430,#8b5cf630);border:1px solid #22d3ee77;
-  color:#67e8f9;font-size:.72rem;font-weight:800;animation:badgeFloat 2.8s ease-in-out infinite;
-}
-.sig-people{font-size:.94rem;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px 12px}
-.lead-sig{
+.sig-main{
+  font-size:clamp(.82rem,2.4vw,1.12rem);
   font-weight:850;
-  background:linear-gradient(90deg,#38bdf8,#22d3ee,#c084fc);
+  letter-spacing:.9px;
+  text-transform:uppercase;
+  background:linear-gradient(90deg,#10b981 0%,#34d399 28%,#a78bfa 62%,#ec4899 100%);
+  background-size:200% 200%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:sigShimmer 3.2s ease-in-out infinite;
+  animation:gradShift 5s ease infinite;
 }
-.coworker-sig{color:#fde68a;font-weight:750}
-.sig-copy{font-size:.78rem;color:#9bb5d6}
+.sig-co{
+  font-size:clamp(.76rem,2vw,.95rem);
+  font-weight:750;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  background:linear-gradient(90deg,#34d399 0%,#67e8f9 45%,#f472b6 100%);
+  background-size:200% 200%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradShift 6s ease infinite reverse;
+}
+.sig-note{
+  margin-top:4px;font-size:.76rem;color:#7e95b5;
+}
 
 /* Hidden-number WhatsApp redirect modal */
 .modal{
@@ -202,24 +205,17 @@ footer{
 
 <footer>
   <div class="wrap">
-    <div class="sig-wrap">
-      <div class="sig-top">
-        <strong>HT · HighTech ICT Solutions &amp; Computer Science Training Center</strong>
-        <span class="sig-tag">⚡ OFFICIAL SIGNATURE</span>
-      </div>
-      <div class="sig-people">
-        <span>Lead Builder: <span class="lead-sig">Ezra Wanyama (THE SMARTPHONE SCIENTIST)</span></span>
-        <span>·</span>
-        <span>Co-Worker: <span class="coworker-sig">Chris Usao</span></span>
-      </div>
-      <div class="sig-copy">© <span id="yr"></span> HighTech ICT Solutions &amp; Computer Science Training Center</div>
+    <div class="sig-stack">
+      <div class="sig-main">EZRA WANYAMA &mdash; THE SMARTPHONE SCIENTIST</div>
+      <div class="sig-co">CO-WORKER: CHRIS USAO</div>
+      <div class="sig-note">HighTech ICT Solutions &amp; Computer Science Training Center &middot; &copy; <span id="yr"></span></div>
     </div>
   </div>
 </footer>
 
 <div class="modal" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
   <div class="dialog">
-    <button class="close" type="button" aria-label="Close" onclick="closeWhatsApp()">×</button>
+    <button class="close" type="button" aria-label="Close" onclick="closeWhatsApp()">&times;</button>
     <h3 id="waModalTitle">Redirect to WhatsApp</h3>
     <p>Enter your message and continue to WhatsApp.</p>
     <form id="waForm">
