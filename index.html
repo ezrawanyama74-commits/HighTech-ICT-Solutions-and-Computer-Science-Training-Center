@@ -4,195 +4,170 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="KnK7fMRavFEkhzW_yI5F8W7LAt7twSg7p9Aj5OWXHwc">
-<meta name="description" content="HighTech ICT Solutions and Computer Science Training Center — futuristic hands-on CS & ICT training and cyber services by Ezra Wanyama (THE SMARTPHONE SCIENTIST) and Chris Usao.">
+<meta name="description" content="HighTech ICT Solutions & Computer Science Training Center — steady, hands-on CS & ICT training and cyber services by Ezra Wanyama (THE SMARTPHONE SCIENTIST) and Chris Usao.">
 <title>HighTech ICT Solutions &amp; Computer Science Training Center</title>
 <style>
 :root{
-  --bg:#050b18;--bg-2:#0a152b;--card:#0c1933cc;--line:#1d355e;
-  --ink:#eef5ff;--muted:#98b0d1;--cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;
-  --emerald:#10b981;
+  --bg:#060c18;--surface:#0c172c;--surface-2:#101f3b;--line:#1e355c;
+  --ink:#f1f6ff;--muted:#9cb2cf;--cyan:#22d3ee;--blue:#2563eb;--emerald:#10b981;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{
   margin:0;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
-  color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden;
+  color:var(--ink);background:var(--bg);line-height:1.58;overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
-.container{width:min(1120px,92%);margin:auto;position:relative;z-index:2}
+.container{width:min(1120px,92%);margin:auto}
 
-/* Futuristic ambient grid & aurora glow */
-.cyber-bg{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(circle at 15% 15%, #1d4ed82e, transparent 42%),
-    radial-gradient(circle at 85% 22%, #06b6d426, transparent 40%),
-    radial-gradient(circle at 50% 88%, #7c3aed1f, transparent 45%),
-    linear-gradient(180deg, #050b18 0%, #071124 100%);
-}
-.cyber-grid{
-  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.22;
-  background-image:
-    linear-gradient(to right, #26457533 1px, transparent 1px),
-    linear-gradient(to bottom, #26457533 1px, transparent 1px);
-  background-size:36px 36px;
-}
-
-@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes pulseRing{0%,100%{box-shadow:0 0 0 0 #22d3ee44,0 0 22px #3b82f644}50%{box-shadow:0 0 0 7px #22d3ee00,0 0 30px #22d3ee66}}
-@keyframes scanSweep{0%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
-@keyframes revealUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-.reveal.in{opacity:1;transform:translateY(0)}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 #22d3ee38}50%{box-shadow:0 0 0 6px #22d3ee00}}
 
 header{
   position:sticky;top:0;z-index:20;
-  background:#060e1f d9;backdrop-filter:blur(14px);
-  border-bottom:1px solid #1b3259;
+  background:#070e1cf5;backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);width:100%;
 }
-.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand-group{display:flex;align-items:center;gap:11px;min-width:0}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand-group{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .ht-logo{
-  width:42px;height:42px;border-radius:12px;flex-shrink:0;
-  background:linear-gradient(135deg,#0ea5e9,#2563eb 55%,#7c3aed);
-  display:grid;place-items:center;font-weight:900;font-size:1rem;letter-spacing:.5px;color:#fff;
-  position:relative;overflow:hidden;animation:pulseRing 3.4s infinite ease-in-out;
-}
-.ht-logo::after{
-  content:"";position:absolute;top:0;left:0;width:45%;height:100%;
-  background:linear-gradient(90deg,transparent,#ffffff66,transparent);
-  animation:scanSweep 3.8s infinite ease-in-out;
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,#06b6d4,#2563eb);
+  display:grid;place-items:center;font-weight:900;font-size:.95rem;color:#fff;
+  animation:pulseGlow 3.6s infinite ease-in-out;
 }
 .brand-copy{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.brand-copy strong{font-size:.96rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-copy span{font-size:.7rem;color:var(--cyan);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-copy strong{font-size:.92rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-copy span{font-size:.68rem;color:var(--cyan);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 nav{display:flex;align-items:center;gap:18px;color:var(--muted);font-weight:650;font-size:.88rem}
-nav a:hover{color:var(--cyan)}
+nav a:hover{color:#fff}
 
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  border:0;border-radius:11px;padding:11px 16px;font-weight:750;cursor:pointer;
-  transition:.2s ease;font-size:.9rem;position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+  font-size:.9rem;white-space:nowrap;
 }
-.btn:hover{transform:translateY(-2px)}
-.neon-btn{
-  background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;
-  box-shadow:0 8px 24px #06b6d438;
-}
-.glass-btn{
-  background:#ffffff0d;color:#e6f0ff;border:1px solid #35588c;
-}
+.neon-btn{background:linear-gradient(135deg,#0891b2,#2563eb);color:#fff}
+.neon-btn:hover{filter:brightness(1.08)}
+.glass-btn{background:#0f1d36;color:#eef5ff;border:1px solid #2b4b7d}
 .glass-btn:hover{border-color:var(--cyan);color:var(--cyan)}
-.sm{padding:8px 13px;font-size:.82rem;border-radius:9px}
+.sm{padding:8px 12px;font-size:.82rem;border-radius:8px}
 
-.hero{padding:58px 0 68px}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero{
+  background:radial-gradient(circle at 85% 15%,#183c73 0,transparent 42%),linear-gradient(180deg,#070f21 0%,#09162e 100%);
+  padding:52px 0 60px;border-bottom:1px solid #152745;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:start}
 .pill{
-  display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
-  background:#0e2244;border:1px solid #24487c;color:#7dd3fc;font-size:.74rem;font-weight:750;
-  letter-spacing:.4px;animation:revealUp .5s ease both;
+  display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;
+  background:#0d203f;border:1px solid #224475;color:#7dd3fc;font-size:.72rem;font-weight:750;
+  letter-spacing:.4px;
 }
-.dot-live{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-h1{
-  font-size:clamp(2rem,4.6vw,3.65rem);line-height:1.1;letter-spacing:-1.2px;
-  margin:14px 0 12px;color:#fff;animation:revealUp .6s ease both;
-}
-h1 span{
-  background:linear-gradient(90deg,#38bdf8,#22d3ee,#a78bfa);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero-desc{color:var(--muted);font-size:1rem;max-width:580px;margin:0;animation:revealUp .7s ease both}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;animation:revealUp .8s ease both}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+h1{font-size:clamp(1.95rem,4.5vw,3.45rem);line-height:1.1;letter-spacing:-1px;margin:14px 0 12px;color:#fff}
+h1 span{color:var(--cyan)}
+.hero-desc{color:var(--muted);font-size:.98rem;max-width:560px;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .sig-bar{
-  margin-top:20px;padding-top:13px;border-top:1px solid #1a3157;
-  font-size:.84rem;color:#b7cde8;animation:revealUp .85s ease both;
+  margin-top:18px;padding-top:12px;border-top:1px solid #1b3154;
+  font-size:.82rem;color:#c5d8f0;line-height:1.45;
 }
 .sig-bar strong{color:#fff}
 
-.holo-card{
-  background:linear-gradient(155deg,#0f2042cc,#091429e6);
-  border:1px solid #284b82;border-radius:20px;padding:20px;
-  box-shadow:0 24px 60px #00000070;animation:floatSlow 5.5s infinite ease-in-out;
+.summary-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;
 }
-.holo-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #1c355e;font-size:.85rem}
-.holo-tag{color:var(--cyan);font-weight:800;font-size:.72rem;background:#092842;border:1px solid #164e63;padding:3px 9px;border-radius:999px}
-.holo-card h2{font-size:1.15rem;margin:14px 0 6px;color:#fff}
-.holo-card p{margin:0;font-size:.86rem;color:var(--muted)}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.stat-box{background:#09152b;border:1px solid #1b345c;border-radius:12px;padding:12px}
-.stat-box b{display:block;color:var(--cyan);font-size:1.05rem;margin-bottom:2px}
-.stat-box span{font-size:.78rem;color:var(--muted)}
-.holo-foot{margin-top:14px;padding-top:12px;border-top:1px dashed #22406e;font-size:.78rem;color:#adc5e4}
+.summary-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #1a2f52;font-size:.86rem}
+.tag-pill{color:var(--cyan);font-weight:750;font-size:.7rem;background:#09253b;border:1px solid #154961;padding:3px 8px;border-radius:999px}
+.summary-card h2{font-size:1.08rem;margin:12px 0 4px;color:#fff}
+.summary-card p{margin:0;font-size:.84rem;color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.stat-box{background:var(--bg);border:1px solid #192d4f;border-radius:10px;padding:10px}
+.stat-box b{display:block;color:var(--cyan);font-size:.98rem}
+.stat-box span{font-size:.76rem;color:var(--muted)}
+.summary-foot{margin-top:12px;padding-top:10px;border-top:1px dashed #223d69;font-size:.78rem;color:#b2c8e6}
 
-section{padding:62px 0}
-.sec-head{text-align:center;max-width:680px;margin:0 auto 32px}
-.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.1rem);letter-spacing:-.6px;margin:0 0 8px;color:#fff}
-.sec-head p{color:var(--muted);margin:0;font-size:.94rem}
+section{padding:56px 0}
+.alt{background:#081020;border-top:1px solid #13233e;border-bottom:1px solid #13233e}
+.sec-head{text-align:center;max-width:660px;margin:0 auto 28px}
+.sec-head h2{font-size:clamp(1.5rem,3.3vw,2rem);letter-spacing:-.5px;margin:0 0 6px;color:#fff}
+.sec-head p{color:var(--muted);margin:0;font-size:.92rem}
 
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .panel{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;
-  backdrop-filter:blur(10px);transition:.22s ease;display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;
+  display:flex;flex-direction:column;transition:border-color .18s ease;
 }
-.panel:hover{border-color:#38bdf888;transform:translateY(-3px);box-shadow:0 14px 32px #02081780}
+.panel:hover{border-color:#38bdf880}
 .ico{
-  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
-  background:#0e2347;border:1px solid #22457a;font-size:1.15rem;flex-shrink:0;
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  background:var(--surface-2);border:1px solid #234170;font-size:1.1rem;flex-shrink:0;
 }
-.panel h3{margin:12px 0 6px;color:#fff;font-size:1.05rem}
-.panel p{margin:0;color:var(--muted);font-size:.89rem;flex:1}
+.panel h3{margin:11px 0 5px;color:#fff;font-size:1.02rem}
+.panel p{margin:0;color:var(--muted);font-size:.88rem;flex:1}
 .chip{
-  display:inline-block;margin-top:12px;font-size:.72rem;font-weight:750;
-  color:#7dd3fc;background:#0c2647;border:1px solid #1e4678;padding:3px 9px;border-radius:999px;width:fit-content;
+  display:inline-block;margin-top:10px;font-size:.7rem;font-weight:750;
+  color:#7dd3fc;background:#0b2240;border:1px solid #1d4273;padding:2px 8px;border-radius:999px;width:fit-content;
 }
-.panel-foot{margin-top:14px}
+.panel-foot{margin-top:12px}
 
-.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.routes{list-style:none;padding:0;margin:10px 0 0}
-.routes li{padding:8px 0;border-bottom:1px solid #172c4f;display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.routes{list-style:none;padding:0;margin:8px 0 0}
+.routes li{padding:7px 0;border-bottom:1px solid #162a4b;display:flex;justify-content:space-between;align-items:center;font-size:.86rem}
 .routes li:last-child{border-bottom:0}
-.routes code{background:#09162e;border:1px solid #1f3c6b;color:#67e8f9;padding:2px 7px;border-radius:6px;font-size:.78rem}
+.routes code{background:var(--bg);border:1px solid #1e3a66;color:#67e8f9;padding:2px 7px;border-radius:6px;font-size:.76rem}
 pre{
-  background:#040914;border:1px solid #1b3259;color:#bae6fd;
-  padding:13px;border-radius:11px;overflow-x:auto;font-size:.76rem;line-height:1.45;margin:10px 0;
+  background:#040812;border:1px solid #1a3054;color:#bae6fd;
+  padding:12px;border-radius:10px;overflow-x:auto;font-size:.75rem;line-height:1.45;margin:10px 0;
 }
 
-.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
-.about-grid h2{font-size:clamp(1.6rem,3.4vw,2.05rem);color:#fff;margin:8px 0;line-height:1.15}
-.about-grid p{color:var(--muted);font-size:.94rem}
-.pts{list-style:none;padding:0;margin:14px 0 0}
-.pts li{margin:8px 0;font-size:.9rem;color:#d6e5f8}
-.pts li::before{content:"▹";color:var(--cyan);font-weight:900;margin-right:8px}
-.sig-box{margin-top:14px;padding:13px;border-radius:12px;background:#081429;border:1px solid #21406e;display:grid;gap:7px;font-size:.88rem}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.about-grid h2{font-size:clamp(1.5rem,3.3vw,1.95rem);color:#fff;margin:8px 0;line-height:1.15}
+.about-grid p{color:var(--muted);font-size:.92rem}
+.pts{list-style:none;padding:0;margin:12px 0 0}
+.pts li{margin:7px 0;font-size:.88rem;color:#d6e5f8}
+.pts li::before{content:"•";color:var(--cyan);font-weight:900;margin-right:8px}
+.sig-box{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid #1f3b69;display:grid;gap:6px;font-size:.86rem}
 
 .wa-banner{
-  background:linear-gradient(135deg,#0c2247,#122f61 55%,#1d1b4b);
-  border:1px solid #2f5896;border-radius:20px;padding:36px 22px;text-align:center;
-  box-shadow:0 20px 50px #00000055;
+  background:linear-gradient(135deg,#0d244a,#122d5c);
+  border:1px solid #294f87;border-radius:18px;padding:32px 20px;text-align:center;
 }
-.wa-banner h2{margin:0 0 8px;color:#fff;font-size:clamp(1.5rem,3.3vw,2rem)}
-.wa-banner p{margin:0 auto 20px;color:#c2d6f0;max-width:560px;font-size:.94rem}
+.wa-banner h2{margin:0 0 6px;color:#fff;font-size:clamp(1.45rem,3.2vw,1.9rem)}
+.wa-banner p{margin:0 auto 18px;color:#c2d6f0;max-width:520px;font-size:.92rem}
 
-footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(--muted);font-size:.86rem}
-.foot-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.foot-row strong{color:#fff;font-size:.98rem}
-.foot-sig{margin-top:5px;color:#8fb2db;font-size:.82rem}
+footer{background:#040811;border-top:1px solid #12223d;padding:24px 0;color:var(--muted);font-size:.84rem}
+.foot-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.foot-row strong{color:#fff;font-size:.94rem}
+.foot-sig{margin-top:4px;color:#93b4dc;font-size:.8rem}
 
-.modal{display:none;position:fixed;inset:0;background:#020712c9;z-index:40;padding:16px;align-items:center;justify-content:center}
+/* Properly bounded modal so it never clips or shifts horizontally */
+.modal{
+  display:none;position:fixed;inset:0;background:#020712d4;z-index:50;
+  padding:14px;align-items:center;justify-content:center;overflow-y:auto;
+}
 .modal.show{display:flex}
-.dialog{background:#0b172e;border:1px solid #284b82;border-radius:16px;padding:22px;width:min(430px,100%);position:relative;color:var(--ink)}
-.close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:1.5rem;cursor:pointer;color:var(--muted)}
-.dialog h3{margin:4px 0;color:#fff;font-size:1.2rem}
-.dialog p{color:var(--muted);font-size:.86rem;margin:4px 0 12px}
-.field{margin:11px 0}
-.field label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;color:#cfe0f5}
+.dialog{
+  background:var(--surface);border:1px solid #2b4e85;border-radius:14px;
+  padding:18px;width:100%;max-width:410px;position:relative;color:var(--ink);
+  max-height:88vh;overflow-y:auto;margin:auto;
+}
+.close{
+  position:absolute;right:12px;top:8px;border:0;background:none;
+  font-size:1.45rem;line-height:1;cursor:pointer;color:var(--muted);padding:4px;
+}
+.dialog h3{margin:2px 24px 4px 0;color:#fff;font-size:1.12rem}
+.dialog p{color:var(--muted);font-size:.84rem;margin:0 0 10px}
+.field{margin:9px 0}
+.field label{display:block;font-size:.8rem;font-weight:700;margin-bottom:3px;color:#d3e3f7}
 .field input,.field select,.field textarea{
-  width:100%;padding:10px 12px;border:1px solid #244373;border-radius:9px;
-  background:#060e1f;color:#fff;font:inherit;font-size:.9rem;outline:none;
+  width:100%;padding:9px 11px;border:1px solid #254575;border-radius:8px;
+  background:var(--bg);color:#fff;font:inherit;font-size:.88rem;outline:none;
 }
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}
-.status-msg{font-size:.84rem;margin-top:8px;color:var(--emerald);min-height:18px}
+.dialog .btn{width:100%;margin-top:6px}
+.status-msg{font-size:.82rem;margin-top:8px;color:var(--emerald);min-height:16px}
 
 @media(max-width:900px){
   nav{display:none}
@@ -201,16 +176,13 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
 }
 @media(max-width:560px){
   .grid-3{grid-template-columns:1fr}
-  .hero{padding:42px 0 52px}
+  .hero{padding:40px 0 46px}
   .hero-actions .btn,.wa-banner .btn{width:100%}
-  section{padding:48px 0}
+  section{padding:44px 0}
 }
 </style>
 </head>
 <body>
-<div class="cyber-bg"></div>
-<div class="cyber-grid"></div>
-
 <header>
   <div class="container nav">
     <a class="brand-group" href="#home">
@@ -221,7 +193,7 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
       </div>
     </a>
     <nav>
-      <a href="#home">About</a>
+      <a href="#home">Overview</a>
       <a href="#training">Training</a>
       <a href="#services">Services</a>
       <a href="#sitemap">Sitemap</a>
@@ -235,10 +207,10 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
   <section class="hero" id="home">
     <div class="container hero-grid">
       <div>
-        <div class="pill"><span class="dot-live"></span> HT · FUTURE-READY TECH &amp; TRAINING</div>
+        <div class="pill"><span class="dot"></span> HT · COMPUTER SCIENCE &amp; ICT HUB</div>
         <h1>HighTech ICT Solutions &amp;<br><span>Computer Science Training Center</span></h1>
         <p class="hero-desc">
-          We are a practical Computer Science and ICT training center alongside a responsive digital &amp; cyber hub. Learners build real skills in computing, coding, web systems, and digital tools while everyday tasks like document formatting, printing, and online portal guidance are handled with care and speed.
+          We are a practical Computer Science and ICT training center alongside a steady digital &amp; cyber hub. Students and learners build real computing, coding, and web skills while everyday tasks—such as document typing, printing, and online portal guidance—are handled clearly and reliably.
         </p>
         <div class="hero-actions">
           <a class="btn neon-btn" href="#training">Explore CS Training</a>
@@ -250,20 +222,20 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
         </div>
       </div>
 
-      <div class="holo-card">
-        <div class="holo-top">
-          <strong>HT · Core System</strong>
-          <span class="holo-tag">ONLINE &amp; OFFLINE</span>
+      <div class="summary-card">
+        <div class="summary-top">
+          <strong>HT · Center Overview</strong>
+          <span class="tag-pill">STEADY &amp; PRACTICAL</span>
         </div>
-        <h2>What HighTech Delivers</h2>
-        <p>Hands-on Computer Science &amp; ICT training paired with practical digital support.</p>
+        <h2>Training + Cyber Support</h2>
+        <p>Clear guidance for learners and everyday digital tasks.</p>
         <div class="stat-grid">
-          <div class="stat-box"><b>CS Labs</b><span>Logic, code &amp; web</span></div>
-          <div class="stat-box"><b>ICT Skills</b><span>Everyday digital mastery</span></div>
+          <div class="stat-box"><b>CS Training</b><span>Logic, code &amp; web</span></div>
+          <div class="stat-box"><b>ICT Skills</b><span>Office &amp; digital tools</span></div>
           <div class="stat-box"><b>Cyber Desk</b><span>Docs &amp; portal help</span></div>
-          <div class="stat-box"><b>GitHub/Render</b><span>Search &amp; sitemap ready</span></div>
+          <div class="stat-box"><b>Search Ready</b><span>Verification &amp; sitemap</span></div>
         </div>
-        <div class="holo-foot">
+        <div class="summary-foot">
           Built by <strong>Ezra Wanyama (THE SMARTPHONE SCIENTIST)</strong> &amp; <strong>Chris Usao</strong>
         </div>
       </div>
@@ -272,19 +244,19 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
 
   <section id="training">
     <div class="container">
-      <div class="sec-head reveal">
+      <div class="sec-head">
         <h2>Computer Science &amp; ICT Training</h2>
-        <p>Practical, structured learning modules focused on real understanding and project execution.</p>
+        <p>Step-by-step hands-on modules built for beginners, students, and builders.</p>
       </div>
       <div class="grid-3" id="trainingGrid"></div>
     </div>
   </section>
 
-  <section id="services">
+  <section class="alt" id="services">
     <div class="container">
-      <div class="sec-head reveal">
+      <div class="sec-head">
         <h2>ICT &amp; Cyber Services</h2>
-        <p>Clear, reliable assistance for documents, digital portals, and everyday computing needs.</p>
+        <p>Dependable support for documents, online portals, and everyday tech tasks.</p>
       </div>
       <div class="grid-3" id="servicesGrid"></div>
     </div>
@@ -292,14 +264,14 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
 
   <section id="sitemap">
     <div class="container">
-      <div class="sec-head reveal">
-        <h2>Sitemap &amp; Google Search Indexing</h2>
-        <p>Configured with your Google Search verification tag and a ready-to-deploy <code>sitemap.xml</code>.</p>
+      <div class="sec-head">
+        <h2>Sitemap &amp; Google Search Setup</h2>
+        <p>Includes your Google Search verification tag, section links, and <code>sitemap.xml</code>.</p>
       </div>
       <div class="map-grid">
-        <div class="panel reveal">
+        <div class="panel">
           <h3>Page Sections</h3>
-          <p>Submit your Render URL and <code>/sitemap.xml</code> inside Google Search Console once live.</p>
+          <p>Submit your Render URL and <code>/sitemap.xml</code> in Google Search Console after deploy.</p>
           <ul class="routes">
             <li><span>HighTech Overview</span><code>/#home</code></li>
             <li><span>CS &amp; ICT Training</span><code>/#training</code></li>
@@ -310,9 +282,9 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
           </ul>
         </div>
 
-        <div class="panel reveal">
+        <div class="panel">
           <h3><code>sitemap.xml</code></h3>
-          <p>Replace <code>YOUR-RENDER-APP.onrender.com</code> with your Render URL before submitting.</p>
+          <p>Replace <code>YOUR-RENDER-APP.onrender.com</code> with your live Render domain.</p>
           <pre id="sitemapXml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
   &lt;url&gt;
@@ -330,20 +302,20 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
     </div>
   </section>
 
-  <section id="team">
+  <section class="alt" id="team">
     <div class="container about-grid">
-      <div class="reveal">
-        <div class="pill"><span class="dot-live"></span> BUILDERS &amp; LEADERSHIP</div>
-        <h2>Driven by curiosity, craft, and practical impact.</h2>
-        <p>HighTech ICT Solutions and Computer Science Training Center brings together hands-on technical mentorship and dependable day-to-day digital support.</p>
+      <div>
+        <div class="pill"><span class="dot"></span> TEAM &amp; SIGNATURE</div>
+        <h2>Practical training and honest service.</h2>
+        <p>HighTech ICT Solutions &amp; Computer Science Training Center focuses on real skills, clear explanations, and steady support.</p>
         <ul class="pts">
-          <li>Focus on real skills, clear explanations, and working software</li>
-          <li>Support for both learners and walk-in/online digital tasks</li>
-          <li>Ready to deploy from GitHub to Render with Google Search verification</li>
+          <li>Hands-on Computer Science &amp; ICT training tracks</li>
+          <li>Clear support for documents and online services</li>
+          <li>GitHub + Render ready with Google Search verification</li>
         </ul>
       </div>
 
-      <div class="panel reveal">
+      <div class="panel">
         <div class="ico">⚡</div>
         <h3>Official Signature</h3>
         <p>HighTech ICT Solutions &amp; Computer Science Training Center</p>
@@ -357,9 +329,9 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
 
   <section id="contact">
     <div class="container">
-      <div class="wa-banner reveal">
+      <div class="wa-banner">
         <h2>Connect via WhatsApp</h2>
-        <p>Tap below to open a WhatsApp chat directly with HighTech ICT Solutions &amp; Computer Science Training Center.</p>
+        <p>Tap below to open a WhatsApp chat with HighTech ICT Solutions &amp; Computer Science Training Center.</p>
         <button class="btn neon-btn" type="button" onclick="openWhatsAppModal('HighTech ICT Solutions & CS Training Center')">Open WhatsApp</button>
       </div>
     </div>
@@ -381,7 +353,7 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
   <div class="dialog">
     <button class="close" type="button" aria-label="Close" onclick="closeWhatsAppModal()">×</button>
     <h3 id="waTitle">Redirect to WhatsApp</h3>
-    <p>Add your topic or message and tap continue to open WhatsApp.</p>
+    <p>Choose your topic and continue to open WhatsApp.</p>
     <form id="waForm">
       <div class="field">
         <label for="waTopic">Topic</label>
@@ -393,33 +365,32 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
       </div>
       <div class="field">
         <label for="waNote">Message</label>
-        <textarea id="waNote" rows="3" placeholder="How can we help you?"></textarea>
+        <textarea id="waNote" rows="2" placeholder="How can we help you?"></textarea>
       </div>
-      <button class="btn neon-btn" style="width:100%" type="submit">Continue to WhatsApp</button>
+      <button class="btn neon-btn" type="submit">Continue to WhatsApp</button>
       <div class="status-msg" id="waStatus" aria-live="polite"></div>
     </form>
   </div>
 </div>
 <script>
 (() => {
-  // Encoded contact target so the raw number is never rendered in page text
   const _p = ["254", "768", "556", "875"];
   const getWaTarget = () => _p.join("");
 
   const tracks = [
-    ["💻", "Computer Fundamentals & ICT", "Operating systems, file structure, typing precision, and core office tools.", "Beginner"],
-    ["🌐", "Web & Mobile-First Development", "HTML5, CSS3, JavaScript, responsive UI, PWAs, and GitHub + Render deploys.", "Hands-On"],
-    ["🐍", "Programming & Algorithms", "Problem solving, control flow, Python/Java basics, and debugging workflows.", "CS Core"],
-    ["📊", "Data & Digital Productivity", "Spreadsheets, structured data handling, reporting, and modern digital tools.", "Practical"],
-    ["🛡️", "Cyber Safety & Digital Hygiene", "Account protection, safe browsing, backups, and everyday security habits.", "Essential"],
-    ["🚀", "Project & Portfolio Lab", "Building real apps, Git version control, and shipping complete projects.", "Capstone"]
+    ["💻", "Computer Fundamentals & ICT", "Operating systems, file management, typing skills, and office tools.", "Beginner"],
+    ["🌐", "Web & Mobile-First Development", "HTML5, CSS3, JavaScript, responsive layouts, PWAs, and GitHub + Render.", "Hands-On"],
+    ["🐍", "Programming & Problem Solving", "Logic building, algorithms, Python/Java basics, and clean debugging.", "CS Core"],
+    ["📊", "Data & Digital Productivity", "Spreadsheets, structured research, clean reporting, and digital tools.", "Practical"],
+    ["🛡️", "Cyber Safety & Digital Hygiene", "Account security, safe browsing, backups, and practical protection.", "Essential"],
+    ["🚀", "Project & Portfolio Lab", "Building working projects, Git version control, and real showcases.", "Capstone"]
   ];
 
   const services = [
-    ["🖨️", "Printing, Scanning & Photocopying", "Crisp printing, scanning, and photocopying with clean document layout support."],
-    ["📝", "Typing, CVs & Formatting", "Letters, CVs, reports, and structured documents prepared cleanly."],
-    ["📄", "KRA & Tax Guidance", "Support navigating KRA portal tasks, PIN queries, and general filing steps."],
-    ["🏛️", "eCitizen & Public Portals", "Guidance locating and completing online government service applications."],
+    ["🖨️", "Printing, Scanning & Photocopying", "Clear document printing, scanning, and photocopying with layout help."],
+    ["📝", "Typing, CVs & Formatting", "Letters, CVs, reports, and formatted documents prepared neatly."],
+    ["📄", "KRA & Tax Guidance", "Support navigating KRA portal tasks, PIN queries, and filing steps."],
+    ["🏛️", "eCitizen & Public Portals", "Guidance locating and completing online government service forms."],
     ["🎓", "HELB & Admissions Help", "Support organizing details and submitting funding or school/college forms."],
     ["🩺", "SHA & Health Portal Help", "Assistance with registration steps, profile access, and online requests."],
     ["🚗", "NTSA Online Assistance", "Help navigating NTSA online services and checking required details."],
@@ -443,7 +414,7 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
 
   tracks.forEach(([ico, title, desc, tag]) => {
     const el = document.createElement("article");
-    el.className = "panel reveal";
+    el.className = "panel";
     el.innerHTML = `
       <div class="ico">${ico}</div>
       <h3>${title}</h3>
@@ -458,7 +429,7 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
 
   services.forEach(([ico, title, desc]) => {
     const el = document.createElement("article");
-    el.className = "panel reveal";
+    el.className = "panel";
     el.innerHTML = `
       <div class="ico">${ico}</div>
       <h3>${title}</h3>
@@ -508,22 +479,6 @@ footer{background:#040913;border-top:1px solid #142645;padding:28px 0;color:var(
       out.textContent = "Copy manually.";
     }
   });
-
-  // Scroll-reveal observer
-  const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    reveals.forEach(el => obs.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add("in"));
-  }
 
   document.getElementById("yr").textContent = new Date().getFullYear();
 })();
